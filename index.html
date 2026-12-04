@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101113" />
+  <meta name="description" content="ARA 427 transforma sua lista de tarefas em um plano de foco claro e executável." />
+  <title>ARA 427 — Seu dia, em movimento</title>
+  <link rel="icon" href="assets/ara427.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="ARA 427 início"><img src="assets/ara427.webp" alt="ARA 427" /></a>
+      <div class="workspace"><span class="workspace-mark">A</span><span><b>Meu espaço</b><small>Plano pessoal</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">ESPAÇO DE TRABALHO</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <a class="nav-item active" href="#inicio"><span>◫</span> Visão geral</a>
+        <a class="nav-item" href="#tarefas"><span>☷</span> Minhas tarefas <i id="nav-count">0</i></a>
+        <a class="nav-item" href="#foco"><span>◷</span> Modo foco</a>
+      </nav>
+      <div class="side-card"><div class="side-card-icon">✦</div><b>Um passo de cada vez.</b><p>O ARA ajuda você a escolher o que realmente merece sua atenção.</p><a href="#recomendacao">Ver recomendação <span>↗</span></a></div>
+      <div class="sidebar-bottom"><div class="avatar">AX</div><div><b>allyxzs</b><small>Plano pessoal</small></div><button id="reset-data" title="Restaurar dados de exemplo" aria-label="Restaurar dados de exemplo">···</button></div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar"><div class="breadcrumb">Meu espaço <span>/</span> Visão geral</div><div class="top-actions"><span class="today-pill"><i></i> Seu espaço está salvo localmente</span><button class="icon-button" id="help-button" aria-label="Ajuda">?</button></div></header>
+      <section class="welcome-row"><div><div class="eyebrow" id="today-label">SEU PLANO DE HOJE</div><h1>Um dia de cada vez, <em>com intenção.</em></h1><p class="subhead">Organize o que importa. O ARA ajuda você a sair da lista e entrar em ação.</p></div><button class="primary-button" id="open-modal"><span>＋</span> Nova tarefa</button></section>
+
+      <section class="stats-grid" aria-label="Resumo do plano">
+        <article class="stat-card"><div class="stat-heading">Tarefas abertas <span>↗</span></div><div class="stat-value" id="open-count">0</div><div class="stat-foot"><span class="stat-dot amber"></span> no seu plano</div></article>
+        <article class="stat-card"><div class="stat-heading">Concluídas hoje <span>✓</span></div><div class="stat-value" id="done-count">0</div><div class="stat-foot"><span class="stat-dot green"></span> cada passo conta</div></article>
+        <article class="stat-card"><div class="stat-heading">Tempo de foco <span>◷</span></div><div class="stat-value"><span id="focus-minutes">0</span><small> min</small></div><div class="stat-foot"><span class="stat-dot violet"></span> sessões concluídas</div></article>
+        <article class="stat-card progress-card"><div class="stat-heading">Seu progresso <span>◎</span></div><div class="progress-line"><div class="progress-ring" id="progress-ring"><b id="progress-percent">0%</b></div><div><strong id="progress-summary">Comece com um passo</strong><small>do plano concluído</small></div></div><div class="progress-track"><span id="progress-bar"></span></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="tasks-panel" id="tarefas">
+          <div class="panel-heading"><div><div class="panel-kicker">SEU ESPAÇO DE TRABALHO</div><h2>Minhas tarefas <span id="task-total">0</span></h2></div><button class="text-button" id="sort-button">Mais relevantes <span>⌄</span></button></div>
+          <div class="filters" role="group" aria-label="Filtrar tarefas"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="open">Em aberto</button><button class="filter" data-filter="done">Concluídas</button></div>
+          <div id="task-list" class="task-list"></div>
+          <div id="empty-state" class="empty-state" hidden><div>✧</div><b>Nada por aqui ainda</b><span>Adicione uma tarefa para começar seu plano.</span><button class="text-button" id="empty-add">＋ Criar primeira tarefa</button></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="recommend-card" id="recomendacao"><div class="recommend-top"><div class="sparkle">✦</div><span>ARA INSIGHT</span><span class="live-dot"></span></div><h2 id="recommend-title">Seu próximo passo está esperando.</h2><p id="recommend-text">Adicione suas tarefas e o ARA encontra uma boa maneira de começar.</p><div class="recommend-task" id="recommend-task" hidden></div><button id="recommend-action" class="recommend-button">Adicionar uma tarefa <span>→</span></button><div class="recommend-note">✦ <span>Recomendações práticas, feitas com base no seu plano.</span></div></section>
+          <section class="focus-card" id="foco"><div class="focus-heading"><div><div class="panel-kicker">PAUSA PARA O FOCO</div><h2>Entre no fluxo.</h2></div><div class="focus-symbol">◷</div></div><p>Escolha uma tarefa. O restante pode esperar.</p><div class="timer-display" id="timer-display">25<span>:00</span></div><div class="timer-caption" id="timer-caption">MINUTOS DE ATENÇÃO</div><div class="timer-controls"><button id="timer-start" class="timer-start">Começar foco <span>▶</span></button><button id="timer-reset" class="timer-reset" aria-label="Reiniciar cronômetro">↺</button></div><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min</button></div></section>
+          <section class="quote-card"><div class="quote-mark">“</div><p>Você não precisa ver a escada inteira. Só precisa dar o primeiro passo.</p><small>— MARTIN LUTHER KING JR.</small></section>
+        </aside>
+      </div>
+      <footer class="footer">ARA 427 <span>·</span> Um assistente pessoal para dias mais leves <span class="footer-right">Seus dados ficam neste navegador</span></footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="task-dialog"><form id="task-form" method="dialog"><div class="dialog-top"><div><div class="panel-kicker">ADICIONE AO SEU PLANO</div><h2>Nova tarefa</h2></div><button type="button" id="close-modal" class="close-button" aria-label="Fechar">×</button></div><label for="task-title">O que você precisa fazer?</label><input id="task-title" name="title" placeholder="Ex.: Preparar a apresentação" required maxlength="90" /><div class="form-row"><div><label for="task-category">Categoria</label><select id="task-category"><option>Trabalho</option><option>Pessoal</option><option>Estudo</option><option>Saúde</option></select></div><div><label for="task-priority">Prioridade</label><select id="task-priority"><option value="medium">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></div></div><label for="task-due">Prazo</label><input id="task-due" type="date" /><div class="dialog-actions"><button type="button" id="cancel-modal" class="cancel-button">Cancelar</button><button type="submit" class="primary-button">Adicionar tarefa <span>→</span></button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
