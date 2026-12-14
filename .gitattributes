@@ -1,0 +1,4 @@
+# A lógica do projeto vive no JavaScript; HTML/CSS são a casca estática.
+*.js linguist-language=JavaScript linguist-detectable=true
+*.html linguist-detectable=false
+*.css linguist-detectable=false
