@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sintaxe do JavaScript
+        run: |
+          node --check app.js
+          node --check tests/run-tests.js
+      - name: Testes
+        run: node tests/run-tests.js
+      - name: Validar HTML e SVG
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          html = open('index.html', encoding='utf-8').read()
+          assert html.lstrip().lower().startswith('<!doctype html>'), 'doctype ausente'
+          assert 'lang="pt-BR"' in html and '<title>' in html, 'lang/title ausentes'
+          for ref in ('styles.css', 'app.js', 'assets/ara427.webp'):
+              assert ref in html, f'referência ausente: {ref}'
+          ET.parse('assets/grafico.svg')
+          print('HTML e SVG válidos')
+          PY
+      - name: Smoke test servindo o site estático
+        run: |
+          python3 -m http.server 4270 --bind 127.0.0.1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          for i in $(seq 1 20); do curl -fsS -o /dev/null http://127.0.0.1:4270/ && break || sleep 0.5; done
+          curl -fsS http://127.0.0.1:4270/ | grep -q 'Seu dia, em movimento'
+          curl -fsS -o /dev/null http://127.0.0.1:4270/styles.css
+          curl -fsS -o /dev/null http://127.0.0.1:4270/app.js
+          curl -fsS -o /dev/null http://127.0.0.1:4270/assets/grafico.svg
+          echo 'GET 200 em /, styles.css, app.js e assets/grafico.svg'
